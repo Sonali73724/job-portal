@@ -1,0 +1,109 @@
+
+<%- include ('sidebar.ejs') %>
+
+<div class="main-content">
+    <h1>Review Application</h1>
+    
+    <div class="application-container">
+        <div class="application-card">
+            <div class="candidate-photo">
+                <img src="<%= application.profile_photo || '/default-avatar.png' %>" alt="Candidate Photo">
+            </div>
+            <div class="candidate-details">
+                <h2><%= application.username %></h2>
+                <p><strong>Applied for:</strong> <%= application.job_title %></p>
+                <p><strong>Experience:</strong> <%= application.experience %> years</p>
+                <p><strong>Email:</strong> <%= application.email %></p>
+                <p><strong>Phone:</strong> <%= application.phone %></p>
+                <% if (application.resume_path) { %>
+                    <a href="<%= application.resume_path %>" class="btn btn-primary" target="_blank">Download Resume</a>
+                <% } %>
+                <% if (application.cover_letter_path) { %>
+                    <a href="<%= application.cover_letter_path %>" class="btn btn-secondary" target="_blank">Download Cover Letter</a>
+                <% } %>
+                
+                <!-- New status buttons -->
+                <div class="status-buttons">
+                    <button class="btn btn-danger" onclick="updateStatus('<%= application.id %>', 'rejected')">Reject</button>
+                    <button class="btn btn-warning" onclick="scheduleInterview('<%= application.id %>')">In Progress</button>
+                    <button id="acceptBtn" class="btn btn-success" onclick="updateStatus('<%= application.id %>', 'accepted')" <%= application.status !== 'interviewed' ? 'disabled' : '' %>>Accept</button>
+                </div>
+
+                
+                
+                <div id="interviewForm" style="display: none;">
+                    <h3>Schedule Interview</h3>
+                    <form onsubmit="submitInterview(event, '<%= application.id %>')">
+                        <div class="form-group">
+                            <label for="interviewDateTime">Interview Date and Time:</label>
+                            <input type="datetime-local" id="interviewDateTime" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meetingLink">Meeting Link:</label>
+                            <input type="url" id="meetingLink" class="form-control" placeholder="https://meet.google.com/xxx-xxxx-xxx" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Schedule</button>
+                    </form>
+                </div>
+                
+                </body>
+                </html>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateStatus(applicationId, status) {
+    fetch(`/recruiter/update-application-status`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ applicationId, status }),
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(`Application ${status} successfully`);
+            if (status === 'accepted') {
+                document.getElementById('acceptBtn').disabled = true;
+            }
+        } else {
+            alert('Failed to update status');
+        }
+    });
+}
+
+function scheduleInterview(applicationId) {
+    document.getElementById('interviewForm').style.display = 'block';
+}
+
+                
+                function submitInterview(event, applicationId) {
+                    event.preventDefault();
+                    const interviewDateTime = document.getElementById('interviewDateTime').value;
+                    const meetingLink = document.getElementById('meetingLink').value;
+                    fetch(`/recruiter/schedule-interview`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ applicationId, interviewDateTime, meetingLink }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert('Interview scheduled successfully');
+                            document.getElementById('interviewForm').style.display = 'none';
+                            document.getElementById('acceptBtn').disabled = false;
+                        } else {
+                            alert('Failed to schedule interview');
+                        }
+                    });
+                }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<%- include ('sidebar.ejs') %>
+
+
+    <div class="main-content">
+        <h1>Job Listings</h1>
+   <table class="job-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Role</th>
+                <th>Skills</th>
+                <th>Vacancy</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% jobs.forEach(job => { %>
+                <tr>
+                    <td><%= job.title %></td>
+                    <td><%= job.role %></td>
+                    <td><%= job.skills %></td>
+                    <td><%= job.vacancy %></td>
+                    <td><%= job.location %></td>
+                    <td>
+                        <a href="/recruiter/job/edit/<%= job.id %>" class="edit-btn">Edit</a>
+                        <form action="/recruiter/job/delete/<%= job.id %>" method="POST"  style="display:inline;">
+                            <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this job?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.job-table').DataTable({
+            });
+        });
+    </script>
+</body>
+</html>

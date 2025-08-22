@@ -1,0 +1,70 @@
+
+<%- include('header.ejs') %>
+
+<div class="mask-section">
+  <div class="content">
+    <h1>Find your best job</h1>
+  </div>
+</div>
+
+<div class="container-fluid job-container">
+  <div class="row">
+    <!-- Left Sidebar -->
+    <div class="col-md-3 sidebar">
+      <h3>Job Skills</h3>
+      <ul class="category-list">
+        <% uniqueSkills.forEach(skill => { %>
+          <li><a href="/job/<%= skill.id %>" class="<%= currentSkill === skill.id ? 'active' : '' %>"><%= skill.name %></a></li>
+        <% }); %>
+      </ul>
+    </div>
+
+    <!-- Right Side Job Listings -->
+    <div class="col-md-9 job-listings">
+      <div class="row">
+        <% jobs.forEach(job => { %>
+          <div class="col-md-6 mb-4">
+            <div class="job-card">
+              <div class="job-card-header">
+                <img src="<%= job.company_logo || 'image/default-company-logo.png' %>" alt="<%= job.company_name %>" class="company-logo">
+                <div class="com-info">
+                  <h4 class="job-title"><%= job.title %></h4>
+                  <p class="company-name"><%= job.company_name %></p>
+                </div>
+              </div>
+              <div class="job-card-body">
+                <p class="job-details"><i class="bi bi-briefcase"></i> <%= job.job_type %></p>
+                <p class="job-details"><i class="bi bi-geo-alt"></i> <%= job.location %></p>
+                <p class="job-details"><i class="bi bi-clock"></i> Posted <%= job.posted_date %></p>
+                <p class="experience-level"><i class="bi bi-person-workspace"></i> Experience: <%= job.experience_level %></p>
+                <p class="salary"><i class="bi bi-cash-coin"></i> <%= job.salary %></p>
+              </div>
+              <div class="job-card-footer">
+                <% if (user && user.userType === 'jobseeker') { %>
+                  <% if (job.has_applied > 0) { %>
+                    <button class="btn btn-success" disabled>Already Applied</button>
+                  <% } else { %>
+                    <button class="btn btn-primary apply-btn" onclick="window.location.href='/apply-job?jobId=<%= job.id %>'">Apply Now</button>
+                  <% } %>
+                <% } else { %>
+                  <a href="/login" class="btn btn-primary">Login to Apply</a>
+                <% } %>
+                <button class="btn btn-outline-secondary save-btn"><i class="bi bi-bookmark"></i> Save</button>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+        <% if(jobs.length == 0) {%>
+          <div class="col-md-12 text-center">
+            <h2>No job found.</h2>
+            <p>Please try searching for skills.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<%- include('footer.ejs') %>

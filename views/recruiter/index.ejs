@@ -1,0 +1,109 @@
+<%- include ('sidebar.ejs') %>
+<div class="main-content">
+        <h1>Recruiter Dashboard</h1>
+  <div class="cards-container">
+        <div class="card">
+            <i class="fas fa-briefcase"></i>
+            <h2>Total Jobs</h2>
+            <p id="total-jobs">Loading...</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-file-alt"></i>
+            <h2>Total Applications</h2>
+            <p id="total-applications">Loading...</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-user-check"></i>
+            <h2>Total Hiring</h2>
+            <p id="total-hiring">Loading...</p>
+        </div>
+    </div>
+
+        
+        <h2>Interview Schedule</h2>
+        <div class="schedule-container">
+            <div class="calendar-container">
+                <div id="calendar"></div>
+            </div>
+            <div class="interview-list">
+                <h3>Upcoming Interviews</h3>
+                <ul id="interview-schedule">
+                    <!-- Interview items will be added here dynamically -->
+                </ul>
+            </div>
+        </div>
+        </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+      },
+      events: function(fetchInfo, successCallback, failureCallback) {
+        // Fetch events from the server
+        fetch('/recruiter/get-interviews')
+          .then(response => response.json())
+          .then(data => {
+            successCallback(data);
+            populateInterviewList(data);
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            failureCallback(error);
+          });
+      },
+      eventDidMount: function(info) {
+        // This ensures the list is updated whenever the calendar view changes
+        populateInterviewList(calendar.getEvents());
+      }
+    });
+    calendar.render();
+  });
+
+  // Update this function to include more details
+  function populateInterviewList(events) {
+    const interviewList = document.getElementById('interview-schedule');
+    interviewList.innerHTML = ''; 
+
+    events.forEach(event => {
+      const li = document.createElement('li');
+      const startDate = new Date(event.start);
+      li.innerHTML = `
+        <strong>${event.title}</strong><br>
+        Date: ${startDate.toLocaleDateString()}<br>
+        Time: ${startDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+        link: <a href="${event.meeting_link}">${event.meeting_link}</a>
+      `;
+      interviewList.appendChild(li);
+    });
+  }
+
+
+  function fetch_dashboard_data() {
+      fetch('/recruiter/dashboard-data')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('total-jobs').textContent = data.totalJobs;
+                document.getElementById('total-applications').textContent = data.totalApplications;
+                document.getElementById('total-hiring').textContent = data.totalHiring;
+            })
+            .catch(error => {
+                console.error('Error fetching dashboard data:', error);
+                document.getElementById('total-jobs').textContent = 'Error';
+                document.getElementById('total-applications').textContent = 'Error';
+                document.getElementById('total-hiring').textContent = 'Error';
+            });
+        }
+
+        // setInterval(() => {
+        //     fetch_dashboard_data();
+        // }, 2000);
+
+        fetch_dashboard_data();
+    </script>
+</body>
+</html>

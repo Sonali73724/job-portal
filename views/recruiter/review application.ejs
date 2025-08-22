@@ -1,0 +1,27 @@
+
+<%- include ('sidebar.ejs') %>
+
+<div class="main-content">
+    <h1>Review Applications</h1>
+    
+    <div class="applications-container">
+        <% applications.forEach(application => { %>
+            <div class="application-card">
+                <div class="candidate-photo">
+                    <img src="<%= application.profile_photo || '/default-avatar.png' %>" alt="Candidate Photo">
+                </div>
+                <div class="candidate-details">
+                    <h2><%= application.username %></h2>
+                    <p><strong>Applied for:</strong> <%= application.job_title %></p>
+                    <p><strong>Experience:</strong> <%= application.experience %> years</p>
+                    <p><strong>Email:</strong> <%= application.email %></p>
+                    <p><strong>Phone:</strong> <%= application.phone %></p>
+                    <a href="/recruiter/review-application/<%= application.id %>" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* Global Styles */
+body, html {
+    margin: 0;
+    padding: 5px;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f6f9;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* .bg img{
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100%;
+
+} */
+/* Account Section */
+.account {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.account-inner {
+    display: flex;
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+}
+
+/* Account Card */
+.account-card {
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.account-card__header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.account-card__header .title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.account-card__header .subtitle {
+    font-size: 14px;
+    color: #777;
+}
+
+.social-auth-btns a {
+    display: block;
+    background-color: #3b5998;
+    color: white;
+    padding: 12px;
+    margin: 10px 0;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-auth-btns a:hover {
+    background-color: #2d4373;
+}
+
+.social-auth-btns a img {
+    width: 20px;
+    margin-right: 8px;
+}
+
+/* Divider */
+.account-card__divider {
+    text-align: center;
+    font-size: 14px;
+    color: #ccc;
+    margin: 20px 0;
+}
+
+/* Form Elements */
+.account-card__body .form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #333;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+}
+
+.input-group-text {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.toggle-password i {
+    font-size: 18px;
+}
+
+/* Button */
+.btn-submit {
+    background-color: #2AB4FE;
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border: none;
+    box-sizing: border-box;
+}
+
+.btn-submit:hover {
+    background-color: #1dc8cc;
+}
+
+/* Text */
+.text-center {
+    font-size: 14px;
+    color: #555;
+}
+
+.text-center a {
+    color: #2AB4FE;
+}
+
+.text-center a:hover {
+    text-decoration: underline;
+}
+
+.user-type-selection {
+    margin-bottom: 25px;
+}
+
+.user-type-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.user-type-buttons input[type="radio"] {
+    display: none;
+}
+
+.user-type-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.user-type-btn i {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.user-type-btn span {
+    font-weight: 500;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.user-type-btn:hover {
+    border-color: #4CAF50;
+    background-color: #f0f9f0;
+}
+
+.user-type-btn:hover i,
+.user-type-btn:hover span {
+    color: #4CAF50;
+}
+
+input[type="radio"]:checked + .user-type-btn {
+    border-color: #4CAF50;
+    background-color: #f0f9f0;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.2);
+}
+
+input[type="radio"]:checked + .user-type-btn i,
+input[type="radio"]:checked + .user-type-btn span {
+    color: #4CAF50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .account-inner {
+        flex-direction: column;
+    }
+}
+
+
+.mt-15{
+    margin-top: 15px;
+}

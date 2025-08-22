@@ -1,0 +1,303 @@
+<%- include('header.ejs') %>
+
+<div class="mask-section">
+  <div class="content">
+    <h1>Find best Talent</h1>
+  </div>
+</div>
+
+<div class="container-fluid mt-50 mb-50 mt-5">
+  <div class="row">
+    <!-- Left Sidebar for Filtering -->
+    <div class="col-md-3">
+      <div class="filter-sidebar">
+        <h3>Filter by Skills</h3>
+        <% if (uniqueSkills && uniqueSkills.length > 0) { %>
+          <% uniqueSkills.forEach(skill => { %>
+            <div class="form-check">
+              <input class="form-check-input skill-filter" type="checkbox" value="<%= skill %>" id="skill-<%= skill.replace(/\s+/g, '-') %>">
+              <label class="form-check-label" for="skill-<%= skill.replace(/\s+/g, '-') %>">
+                <%= skill %>
+              </label>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <p class="text-muted">No skills available for filtering</p>
+        <% } %>
+        
+        <hr>
+        
+        <h4>Filter by Experience</h4>
+        <div class="form-check">
+          <input class="form-check-input experience-filter" type="radio" name="experience" value="all" id="exp-all" checked>
+          <label class="form-check-label" for="exp-all">All Experience Levels</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input experience-filter" type="radio" name="experience" value="0-2" id="exp-junior">
+          <label class="form-check-label" for="exp-junior">0-2 years (Junior)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input experience-filter" type="radio" name="experience" value="3-5" id="exp-mid">
+          <label class="form-check-label" for="exp-mid">3-5 years (Mid-level)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input experience-filter" type="radio" name="experience" value="6+" id="exp-senior">
+          <label class="form-check-label" for="exp-senior">6+ years (Senior)</label>
+        </div>
+        
+        <button class="btn btn-secondary mt-3" onclick="clearFilters()">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- Right Side Talent Listings -->
+    <div class="col-md-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Available Talent (<span id="talent-count"><%= talents.length %></span>)</h3>
+        <div class="sort-options">
+          <select class="form-select" id="sortBy" onchange="sortTalents()">
+            <option value="newest">Newest First</option>
+            <option value="experience-high">Most Experienced</option>
+            <option value="experience-low">Least Experienced</option>
+            <option value="name">Name (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="talent-container">
+        <% if (talents && talents.length > 0) { %>
+          <% talents.forEach(talent => { %>
+            <div class="talent-card" data-skills="<%= talent.skills ? talent.skills.join(',') : '' %>" data-experience="<%= talent.experience || 0 %>">
+              <div class="row">
+                <div class="col-md-2">
+                  <img src="<%= talent.profile_photo || '/image/default-avatar.png' %>" alt="<%= talent.username %>" class="talent-photo">
+                </div>
+                <div class="col-md-7">
+                  <h3 class="talent-name"><%= talent.username %></h3>
+                  <p class="talent-title"><%= talent.current_position || 'Professional' %></p>
+                  <% if (talent.skills && talent.skills.length > 0) { %>
+                    <p class="talent-skills">
+                      <strong>Skills:</strong> 
+                      <% talent.skills.forEach((skill, index) => { %>
+                        <span class="skill-tag"><%= skill %></span><%= index < talent.skills.length - 1 ? ', ' : '' %>
+                      <% }); %>
+                    </p>
+                  <% } else { %>
+                    <p class="talent-skills"><strong>Skills:</strong> Not specified</p>
+                  <% } %>
+                  <p class="talent-experience"><strong>Experience:</strong> <%= talent.experience || 0 %> years</p>
+                  <p class="talent-location"><i class="bi bi-geo-alt"></i> <%= talent.country || 'Location not specified' %></p>
+                  <% if (talent.bio) { %>
+                    <p class="talent-bio"><%= talent.bio.substring(0, 100) %><%= talent.bio.length > 100 ? '...' : '' %></p>
+                  <% } %>
+                </div>
+                <div class="col-md-3">
+                  <div class="talent-rate">Available</div>
+                  <% if (user && user.userType === 'recruiter') { %>
+                    <button class="btn btn-primary btn-hire" onclick="contactTalent('<%= talent.id %>', '<%= talent.email %>')">Contact</button>
+                    <button class="btn btn-outline-secondary btn-profile" onclick="viewTalentProfile('<%= talent.id %>')">View Profile</button>
+                  <% } else { %>
+                    <a href="/login" class="btn btn-primary">Login to Contact</a>
+                    <button class="btn btn-outline-secondary btn-profile" onclick="viewTalentProfile('<%= talent.id %>')">View Profile</button>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="text-center mt-5">
+            <h4>No talent found</h4>
+            <p class="text-muted">There are currently no job seekers available. Please check back later.</p>
+          </div>
+        <% } %>
+      </div>
+
+      <div id="no-results" class="text-center mt-5" style="display: none;">
+        <h4>No talent matches your filters</h4>
+        <p class="text-muted">Try adjusting your search criteria or clearing the filters.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.talent-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.talent-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.talent-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f8f9fa;
+}
+
+.talent-name {
+  color: #333;
+  margin-bottom: 5px;
+  font-size: 1.4rem;
+}
+
+.talent-title {
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.talent-skills, .talent-experience, .talent-location {
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.talent-bio {
+  color: #777;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.skill-tag {
+  background: #e9ecef;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.talent-rate {
+  background: #28a745;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.btn-hire, .btn-profile {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.filter-sidebar {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  position: sticky;
+  top: 20px;
+}
+
+.filter-sidebar h3, .filter-sidebar h4 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.form-check {
+  margin-bottom: 10px;
+}
+
+.sort-options select {
+  width: 200px;
+}
+</style>
+
+<script>
+function viewTalentProfile(talentId) {
+  window.location.href = `/talent-profile/${talentId}`;
+}
+
+function contactTalent(talentId, email) {
+  // You can implement a contact modal or redirect to a contact form
+  if (confirm(`Do you want to contact this talent via email: ${email}?`)) {
+    window.location.href = `mailto:${email}?subject=Job Opportunity&body=Hello, I found your profile on our platform and would like to discuss a potential opportunity.`;
+  }
+}
+
+function filterTalents() {
+  const selectedSkills = Array.from(document.querySelectorAll('.skill-filter:checked')).map(cb => cb.value);
+  const selectedExperience = document.querySelector('.experience-filter:checked').value;
+  const talentCards = document.querySelectorAll('.talent-card');
+  let visibleCount = 0;
+
+  talentCards.forEach(card => {
+    const cardSkills = card.dataset.skills.split(',').filter(skill => skill.trim() !== '');
+    const cardExperience = parseInt(card.dataset.experience) || 0;
+    
+    let showCard = true;
+
+    // Filter by skills
+    if (selectedSkills.length > 0) {
+      const hasMatchingSkill = selectedSkills.some(skill => 
+        cardSkills.some(cardSkill => cardSkill.toLowerCase().includes(skill.toLowerCase()))
+      );
+      if (!hasMatchingSkill) showCard = false;
+    }
+
+    // Filter by experience
+    if (selectedExperience !== 'all') {
+      if (selectedExperience === '0-2' && (cardExperience < 0 || cardExperience > 2)) showCard = false;
+      if (selectedExperience === '3-5' && (cardExperience < 3 || cardExperience > 5)) showCard = false;
+      if (selectedExperience === '6+' && cardExperience < 6) showCard = false;
+    }
+
+    if (showCard) {
+      card.style.display = 'block';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.getElementById('talent-count').textContent = visibleCount;
+  document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+function clearFilters() {
+  document.querySelectorAll('.skill-filter').forEach(cb => cb.checked = false);
+    document.querySelector('#exp-all').checked = true;
+    filterTalents();
+  }
+  
+  function sortTalents() {
+    const sortBy = document.getElementById('sortBy').value;
+    const container = document.getElementById('talent-container');
+    const cards = Array.from(container.querySelectorAll('.talent-card'));
+    
+    cards.sort((a, b) => {
+      switch(sortBy) {
+        case 'experience-high':
+          return parseInt(b.dataset.experience) - parseInt(a.dataset.experience);
+        case 'experience-low':
+          return parseInt(a.dataset.experience) - parseInt(b.dataset.experience);
+        case 'name':
+          const nameA = a.querySelector('.talent-name').textContent.toLowerCase();
+          const nameB = b.querySelector('.talent-name').textContent.toLowerCase();
+          return nameA.localeCompare(nameB);
+        case 'newest':
+        default:
+          return 0; // Keep original order for newest
+      }
+    });
+    
+    // Clear container and re-append sorted cards
+    container.innerHTML = '';
+    cards.forEach(card => container.appendChild(card));
+  }
+  
+  // Add event listeners for filtering
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.skill-filter, .experience-filter').forEach(filter => {
+      filter.addEventListener('change', filterTalents);
+    });
+  });
+  </script>
+  
+  <%- include('footer.ejs') %>

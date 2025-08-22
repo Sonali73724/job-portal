@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hire Hub</title>
+     <link rel="stylesheet" href="/css/bootstrap.min.css"> 
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/aos.css">
+    <link rel="stylesheet" href="/css/slick.css">
+
+    
+    <style>
+        .navbar {
+            transition: background-color 0.3s ease;
+            color: white;
+        }
+        .navbar-scrolled {
+            background-color: white !important;
+            color: black;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-wrap: nowrap;
+        }
+        .user-type-badge {
+            background: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        .user-type-badge.recruiter {
+            background: #28a745;
+        }
+        .user-type-badge.jobseeker {
+            background: #17a2b8;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <nav class="navbar container">
+    <section class="navbar__left">
+      <a href="/" class="brand">
+          <!-- <img src="/image/logo.png" alt="logo"> -->
+           <h1>Hire Hub</h1>
+      </a>
+      <div class="burger" id="burger">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </div>
+    </section>
+    <section class="navbar__center">
+      <span class="overlay"></span>
+      <div class="menu" id="menu">
+        <div class="menu__header">
+          <span class="menu__arrow"><i class="bx bx-chevron-left"></i></span>
+          <span class="menu__title"></span>
+        </div>
+        <ul class="menu__inner">
+          <li class="menu__item"><a href="/" class="menu__link">HOME</a></li>
+          <li class="menu__item menu__dropdown">
+            <a href="/job" class="menu__link">
+              FIND JOB
+              <i class="bx bx-chevron-right"></i>
+            </a>
+            <div class="submenu megamenu__text">
+              <div class="submenu__inner">
+                <h4 class="submenu__title">Developer</h4>
+                <ul class="submenu__list">
+                  <li><a href="/job">Web Developer</a></li>
+                  <li><a href="/job">Android Developer</a></li>
+                  <li><a href="/job">Software Developer</a></li>
+                  <li><a href="/job">Frontend Developer</a></li>
+                </ul>
+              </div>
+              <div class="submenu__inner">
+                <h4 class="submenu__title">Sales Representative</h4>
+                <ul class="submenu__list">
+                  <li><a href="/job">BDE</a></li>
+                  <li><a href="/job">AE(Account Excecutive)</a></li>
+                  <li><a href="/job">SDR</a></li>
+                  <li><a href="/job">CMS</a></li>
+                </ul>
+              </div>
+              <div class="submenu__inner">
+                <h4 class="submenu__title">Business Operation and Support</h4>
+                <ul class="submenu__list">
+                  <li><a href="/job">Business Analyst</a></li>
+                  <li><a href="/job">Logistics Manager</a></li>
+                  <li><a href="/job">Human Resource</a></li>
+                  <li><a href="/job">Project Coordinator</a></li>
+                </ul>
+              </div>
+              <div class="submenu__inner">
+                <h4 class="submenu__title">By Skills</h4>
+                <ul class="submenu__list">
+                  <li><a href="/job">Graphics Designer</a></li>
+                  <li><a href="/job">Illustrator</a></li>
+                  <li><a href="/job">3D Artist</a></li>
+                  <li><a href="/job">Data Analyst</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="menu__item menu__dropdown">
+            <a href="/hire-talent" class="menu__link">
+              HIRE TALENT
+              <i class="bx bx-chevron-right"></i>
+            </a>
+            <div class="submenu megamenu__image">
+              <div class="submenu__inner">
+                <a href="/hire-talent">
+                  <img src="/image/dd.jpg" class="submenu-image" alt="">
+                  <span class="submenu__title">Data Entry</span>
+                </a>
+              </div>
+              <div class="submenu__inner">
+                <a href="/hire-talent">
+                  <img src="/image/lo.jpg" class="submenu-image" alt="">
+                  <span class="submenu__title">Local Jobs</span>
+                </a>
+              </div>
+              <div class="submenu__inner">
+                <a href="/hire-talent">
+                  <img src="/image/digi.jpg" class="submenu-image" alt="">
+                  <span class="submenu__title">Internet Marketing</span>
+                </a>
+              </div>
+              <div class="submenu__inner">
+                <a href="/hire-talent">
+                  <img src="/image/ai.jpg" class="submenu-image" alt="">
+                  <span class="submenu__title">AI</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <!-- Mobile Account Menu -->
+          <li class="menu__item menu__dropdown d-block d-md-none">
+            <a href="#" class="menu__link">
+              <% if (user) { %>
+                <div class="user-info">
+                  <%= user.username %>
+                  <span class="user-type-badge <%= user.userType %>"><%= user.userType %></span>
+                </div>
+              <% } else { %>
+                ACCOUNT
+              <% } %>
+              <i class="bi bi-person-circle"></i>
+            </a>
+            <div class="submenu megamenu__normal">
+              <ul class="submenu__list">
+                <% if (user) { %>
+                  <li><a href="/profile">View Profile</a></li>
+                  <% if (user.userType === 'recruiter') { %>
+                    <li><a href="/recruiter">Dashboard</a></li>
+                  <% } %>
+                  <li><a href="/logout">Logout</a></li>
+                <% } else { %>
+                  <li><a href="/login">Login</a></li>
+                  <li><a href="/registration">Register</a></li>
+                <% } %>
+              </ul>
+            </div>
+          </li>
+          <li class="menu__item"><a href="/contact" class="menu__link">SUPPORT</a></li>
+        </ul>
+       
+      </div>
+    </section>
+    <section class="navbar__right">
+      <div class="menu">
+      <ul class="menu__inner">
+        <li class="menu__item menu__dropdown">
+          <a href="#" class="menu__link">
+            <% if (user) { %>
+              <div class="user-info">
+                <%= user.username %>
+                <span class="user-type-badge <%= user.userType %>"><%= user.userType %></span>
+              </div>
+            <% } else { %>
+              ACCOUNT
+            <% } %>
+            <i class="bi bi-person-circle"></i>
+          </a>
+          <div class="submenu megamenu__normal">
+            <ul class="submenu__list">
+              <% if (user) { %>
+                <li><a href="/profile">View Profile</a></li>
+                <% if (user.userType === 'recruiter') { %>
+                  <li><a href="/recruiter">Dashboard</a></li>
+                <% } else{%>
+                  <li><a href="/my-applications">My Application</a></li>
+                <% } %>
+                <li><a href="/logout">Logout</a></li>
+              <% } else { %>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/registration">Register</a></li>
+              <% } %>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+      <button class="switch" id="switch">
+        <span class="switch__light"><i class="bx bx-sun"></i></span>
+        <span class="switch__dark"><i class="bx bx-moon"></i></span>
+      </button>
+    </section>
+  </nav>
+</header>

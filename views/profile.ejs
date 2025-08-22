@@ -1,0 +1,505 @@
+<%- include('header.ejs') %>
+
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Profile Header Card -->
+            <div class="card profile-header-card mb-4">
+                <div class="card-body text-center">
+                    <div class="profile-photo-container">
+                        <img src="<%= user.profile_photo || '/default-avatar.png' %>" alt="Profile Photo" class="profile-photo" id="profilePhotoDisplay">
+                        <div class="photo-overlay">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" id="profilePhotoInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <h3 class="mt-3"><%= user.username %></h3>
+                    <p class="text-light"><%= user.email %></p>
+                    <span class="user-type-badge <%= user.user_type %>"><%= user.user_type %></span>
+                    <% if (user.current_position) { %>
+                        <p class="mt-2 mb-0"><strong><%= user.current_position %></strong></p>
+                    <% } %>
+                    <% if (user.experience) { %>
+                        <p class="mb-0"><%= user.experience %> years of experience</p>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Personal Information -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-user me-2"></i>Personal Information</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="toggleEdit('personal')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="personalForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" name="username" value="<%= user.username %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" name="email" value="<%= user.email %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" class="form-control" name="age" value="<%= user.age || '' %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" name="country" value="<%= user.country || '' %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" name="phone" value="<%= user.phone || '' %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-control" name="bio" rows="3" readonly><%= user.bio || '' %></textarea>
+                                </div>
+                                <div class="edit-buttons" style="display: none;">
+                                    <button type="submit" class="btn btn-success me-2">Save Changes</button>
+                                    <button type="button" class="btn btn-secondary" onclick="cancelEdit('personal')">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills & Experience -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-cogs me-2"></i>Skills & Experience</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="toggleEdit('skills')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="skillsForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Experience (Years)</label>
+                                    <input type="number" class="form-control" name="experience" value="<%= user.experience || 0 %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Current Position</label>
+                                    <input type="text" class="form-control" name="currentPosition" value="<%= user.current_position || '' %>" readonly>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Skills</label>
+                                    <div class="skills-container">
+                                        <% if (user.skills && user.skills.length > 0) { %>
+                                            <% user.skills.forEach(skill => { %>
+                                                <span class="skill-badge"><%= skill %></span>
+                                            <% }) %>
+                                        <% } else { %>
+                                            <p class="text-muted">No skills added yet</p>
+                                        <% } %>
+                                    </div>
+                                    <div class="skills-edit" style="display: none;">
+                                        <select class="form-control" name="skills" multiple id="skillsSelect">
+                                            <option value="JavaScript">JavaScript</option>
+                                            <option value="Python">Python</option>
+                                            <option value="Java">Java</option>
+                                            <option value="React">React</option>
+                                            <option value="Node.js">Node.js</option>
+                                            <option value="HTML">HTML</option>
+                                            <option value="CSS">CSS</option>
+                                            <option value="SQL">SQL</option>
+                                            <option value="MongoDB">MongoDB</option>
+                                            <option value="AWS">AWS</option>
+                                            <option value="Docker">Docker</option>
+                                            <option value="Kubernetes">Kubernetes</option>
+                                            <option value="Angular">Angular</option>
+                                            <option value="Vue.js">Vue.js</option>
+                                            <option value="PHP">PHP</option>
+                                            <option value="C++">C++</option>
+                                            <option value="C#">C#</option>
+                                            <option value="Ruby">Ruby</option>
+                                            <option value="Go">Go</option>
+                                            <option value="Rust">Rust</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="edit-buttons" style="display: none;">
+                                    <button type="submit" class="btn btn-success me-2">Save Changes</button>
+                                    <button type="button" class="btn btn-secondary" onclick="cancelEdit('skills')">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-file-alt me-2"></i>Documents</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="document-upload">
+                                <h6>Resume</h6>
+                                <% if (user.resume_path) { %>
+                                    <div class="document-item">
+                                        <i class="fas fa-file-pdf text-danger"></i>
+                                        <a href="<%= user.resume_path %>" target="_blank" class="ms-2">View Resume</a>
+                                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="deleteDocument('resume')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                <% } else { %>
+                                    <p class="text-muted">No resume uploaded</p>
+                                <% } %>
+                                <div class="mt-2">
+                                    <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" style="display: none;">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="document.getElementById('resumeInput').click()">
+                                        <i class="fas fa-upload"></i> Upload Resume
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="document-upload">
+                                <h6>Cover Letter</h6>
+                                <% if (user.cover_letter_path) { %>
+                                    <div class="document-item">
+                                        <i class="fas fa-file-pdf text-danger"></i>
+                                        <a href="<%= user.cover_letter_path %>" target="_blank" class="ms-2">View Cover Letter</a>
+                                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="deleteDocument('cover_letter')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                <% } else { %>
+                                    <p class="text-muted">No cover letter uploaded</p>
+                                <% } %>
+                                <div class="mt-2">
+                                    <input type="file" id="coverLetterInput" accept=".pdf,.doc,.docx" style="display: none;">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="document.getElementById('coverLetterInput').click()">
+                                        <i class="fas fa-upload"></i> Upload Cover Letter
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mb-4">
+                <a href="/" class="btn btn-primary me-2">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+                <% if (user.user_type === 'recruiter') { %>
+                    <a href="/recruiter-dashboard" class="btn btn-success me-2">
+                        <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                    </a>
+                <% } %>
+                <button class="btn btn-danger" onclick="changePassword()">
+                    <i class="fas fa-key"></i> Change Password
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal fade" id="passwordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                                <form id="passwordForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Current Password</label>
+                                        <input type="password" class="form-control" name="currentPassword" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">New Password</label>
+                                        <input type="password" class="form-control" name="newPassword" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Confirm New Password</label>
+                                        <input type="password" class="form-control" name="confirmPassword" required>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="updatePassword()">Update Password</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+                
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" defer></script>
+                
+                
+                
+                <script>
+                $(document).ready(function() {
+                    
+                        if (typeof $.fn.select2 !== 'undefined') {
+                            $('#skillsSelect').select2({
+                                tags: true,
+                                tokenSeparators: [',', ' '],
+                                placeholder: "Select or add skills",
+                                allowClear: true,
+                                width: '100%'
+                            });
+                        } else {
+                            console.error('Select2 is not loaded');
+                        }
+                    
+                    // Profile photo upload
+                    $('#profilePhotoInput').change(function() {
+                        uploadProfilePhoto(this.files[0]);
+                    });
+                
+                    $('.profile-photo-container').click(function() {
+                        $('#profilePhotoInput').click();
+                    });
+                
+                    // Resume upload
+                    $('#resumeInput').change(function() {
+                        uploadDocument(this.files[0], 'resume');
+                    });
+                
+                    // Cover letter upload
+                    $('#coverLetterInput').change(function() {
+                        uploadDocument(this.files[0], 'cover_letter');
+                    });
+                
+                    // Form submissions
+                    $('#personalForm').submit(function(e) {
+                        e.preventDefault();
+                        updatePersonalInfo();
+                    });
+                
+                    $('#skillsForm').submit(function(e) {
+                        e.preventDefault();
+                        updateSkills();
+                    });
+                });
+                
+                function toggleEdit(section) {
+                    const form = $(`#${section}Form`);
+                    const inputs = form.find('input, textarea, select');
+                    const editButtons = form.find('.edit-buttons');
+                    
+                    if (inputs.first().prop('readonly')) {
+                        // Enable editing
+                        inputs.prop('readonly', false);
+                        if (section === 'skills') {
+                            $('.skills-container').hide();
+                            $('.skills-edit').show();
+                            // Set current skills in select2
+                            const currentSkills = [];
+                            $('.skill-badge').each(function() {
+                                currentSkills.push($(this).text().trim());
+                            });
+                            if (typeof $.fn.select2 !== 'undefined') {
+                                $('#skillsSelect').val(currentSkills).trigger('change');
+                            }
+                        }
+                        editButtons.show();
+                    }
+                }
+                
+                function cancelEdit(section) {
+                    const form = $(`#${section}Form`);
+                    const inputs = form.find('input, textarea, select');
+                    const editButtons = form.find('.edit-buttons');
+                    
+                    // Disable editing
+                    inputs.prop('readonly', true);
+                    if (section === 'skills') {
+                        $('.skills-container').show();
+                        $('.skills-edit').hide();
+                    }
+                    editButtons.hide();
+                    
+                    // Reset form to original values
+                    location.reload();
+                }
+                
+                function updatePersonalInfo() {
+                    const formData = {
+                        username: $('input[name="username"]').val(),
+                        email: $('input[name="email"]').val(),
+                        age: $('input[name="age"]').val(),
+                        country: $('input[name="country"]').val(),
+                        phone: $('input[name="phone"]').val(),
+                        bio: $('textarea[name="bio"]').val()
+                    };
+                    
+                    $.ajax({
+                        url: '/api/profile/personal',
+                        method: 'PUT',
+                        data: JSON.stringify(formData),
+                        contentType: 'application/json',
+                        success: function(response) {
+                            alert('Personal information updated successfully!');
+                            cancelEdit('personal');
+                        },
+                        error: function(xhr) {
+                            const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                            alert('Error updating personal information: ' + message);
+                        }
+                    });
+                }
+                
+                function updateSkills() {
+                    const skills = $('#skillsSelect').val() || [];
+                    const experience = $('input[name="experience"]').val();
+                    const currentPosition = $('input[name="currentPosition"]').val();
+                    
+                    $.ajax({
+                        url: '/api/profile/skills',
+                        method: 'PUT',
+                        data: JSON.stringify({
+                            skills: skills,
+                            experience: experience,
+                            currentPosition: currentPosition
+                        }),
+                        contentType: 'application/json',
+                        success: function(response) {
+                            alert('Skills updated successfully!');
+                            cancelEdit('skills');
+                        },
+                        error: function(xhr) {
+                            const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                            alert('Error updating skills: ' + message);
+                        }
+                    });
+                }
+                
+                function uploadProfilePhoto(file) {
+                    if (!file) return;
+                    
+                    const formData = new FormData();
+                    formData.append('profilePhoto', file);
+                    
+                    $.ajax({
+                        url: '/api/profile/photo',
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            $('#profilePhotoDisplay').attr('src', response.photoUrl);
+                            alert('Profile photo updated successfully!');
+                        },
+                        error: function(xhr) {
+                            const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                            alert('Error uploading photo: ' + message);
+                        }
+                    });
+                }
+                
+                function uploadDocument(file, type) {
+                    if (!file) return;
+                    
+                    const formData = new FormData();
+                    formData.append('document', file);
+                    formData.append('type', type);
+                    
+                    $.ajax({
+                        url: '/api/profile/document',
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            alert(`${type === 'resume' ? 'Resume' : 'Cover letter'} uploaded successfully!`);
+                            location.reload();
+                        },
+                        error: function(xhr) {
+                            const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                            alert('Error uploading document: ' + message);
+                        }
+                    });
+                }
+                
+                function deleteDocument(type) {
+                    if (confirm(`Are you sure you want to delete your ${type === 'resume' ? 'resume' : 'cover letter'}?`)) {
+                        $.ajax({
+                            url: `/api/profile/document/${type}`,
+                            method: 'DELETE',
+                            success: function(response) {
+                                alert('Document deleted successfully!');
+                                location.reload();
+                            },
+                            error: function(xhr) {
+                                const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                                alert('Error deleting document: ' + message);
+                            }
+                        });
+                    }
+                }
+                
+                function changePassword() {
+                    $('#passwordModal').modal('show');
+                }
+                
+                function updatePassword() {
+                    const currentPassword = $('input[name="currentPassword"]').val();
+                    const newPassword = $('input[name="newPassword"]').val();
+                    const confirmPassword = $('input[name="confirmPassword"]').val();
+                    
+                    if (newPassword !== confirmPassword) {
+                        alert('New passwords do not match!');
+                        return;
+                    }
+                    
+                        if (newPassword.length < 6) {
+                            alert('New password must be at least 6 characters long!');
+                            return;
+                        }
+                        
+                        $.ajax({
+                            url: '/api/profile/password',
+                            method: 'PUT',
+                            data: JSON.stringify({
+                                currentPassword: currentPassword,
+                                newPassword: newPassword
+                            }),
+                            contentType: 'application/json',
+                            success: function(response) {
+                                alert('Password updated successfully!');
+                                $('#passwordModal').modal('hide');
+                                $('#passwordForm')[0].reset();
+                            },
+                            error: function(xhr) {
+                                const message = xhr.responseJSON ? xhr.responseJSON.message : 'An error occurred';
+                                alert('Error updating password: ' + message);
+                            }
+                        });
+                    }
+                    
+                    // Check if Select2 is loaded
+                    function checkSelect2() {
+                        if (typeof $.fn.select2 === 'undefined') {
+                            console.log('Select2 not loaded, retrying...');
+                            setTimeout(checkSelect2, 500);
+                        } else {
+                            console.log('Select2 loaded successfully');
+                        }
+                    }
+                    
+                    // Call the check function
+                    checkSelect2();
+                    </script>
+                    
+                    <%- include('footer.ejs') %>

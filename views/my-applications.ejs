@@ -1,0 +1,84 @@
+<%-include ('header.ejs')%>
+
+
+
+    <div class="job-content">
+        <h1>My Job Applications</h1>
+        
+        <div class="filter-section">
+            <h3>Filter by Status</h3>
+            <div class="filter-buttons">
+                <a href="/my-applications?status=all" class="filter-btn <%= statusFilter === 'all' ? 'active' : '' %>">
+                    All Applications (<%= (statusCounts.pending || 0) + (statusCounts.interviewed || 0) + (statusCounts.accepted || 0) + (statusCounts.rejected || 0) %>)
+                </a>
+                <a href="/my-applications?status=pending" class="filter-btn <%= statusFilter === 'pending' ? 'active' : '' %>">
+                    Pending (<%= statusCounts.pending || 0 %>)
+                </a>
+                <a href="/my-applications?status=interviewed" class="filter-btn <%= statusFilter === 'interviewed' ? 'active' : '' %>">
+                    Interviewed (<%= statusCounts.interviewed || 0 %>)
+                </a>
+                <a href="/my-applications?status=accepted" class="filter-btn <%= statusFilter === 'accepted' ? 'active' : '' %>">
+                    Accepted (<%= statusCounts.accepted || 0 %>)
+                </a>
+                <a href="/my-applications?status=rejected" class="filter-btn <%= statusFilter === 'rejected' ? 'active' : '' %>">
+                    Rejected (<%= statusCounts.rejected || 0 %>)
+                </a>
+            </div>
+        </div>
+        
+        <div class="applications-container">
+            <% if (applications.length === 0) { %>
+                <div class="no-applications">
+                    <h3>No applications found</h3>
+                    <p>You haven't applied for any jobs yet or no applications match the selected filter.</p>
+                    <a href="/job" class="btn btn-primary">Browse Jobs</a>
+                </div>
+            <% } else { %>
+                <% applications.forEach(application => { %>
+                    <div class="application-card">
+                        <div class="application-header">
+                            <div class="job-info">
+                                <h3><%= application.job_title %></h3>
+                                <p><strong>Role:</strong> <%= application.role %></p>
+                                <p><strong>Location:</strong> <%= application.location %></p>
+                                <p><strong>Salary:</strong> ₹<%= application.salary %></p>
+                                <p><strong>Recruiter:</strong> <%= application.recruiter_name %></p>
+                                <p><strong>Applied on:</strong> <%= new Date(application.applied_at).toLocaleDateString() %></p>
+                            </div>
+                            <div class="status-badge status-<%= application.status || 'pending' %>">
+                                <%= (application.status || 'pending').toUpperCase() %>
+                            </div>
+                        </div>
+                        
+                        <% if (application.status === 'interviewed' && application.interview_datetime) { %>
+                            <div class="meeting-info">
+                                <h4>📅 Interview Scheduled</h4>
+                                <p><strong>Date & Time:</strong> <%= new Date(application.interview_datetime).toLocaleString() %></p>
+                                <% if (application.meeting_link) { %>
+                                    <a href="<%= application.meeting_link %>" target="_blank" class="btn btn-success">Join Meeting</a>
+                                <% } %>
+                            </div>
+                        <% } %>
+                        
+                        <% if (application.status === 'accepted') { %>
+                            <div class="meeting-info" style="background: #d4edda;">
+                                <h4>🎉 Congratulations!</h4>
+                                <p>Your application has been accepted. The recruiter will contact you soon.</p>
+                            </div>
+                        <% } %>
+                        
+                        <% if (application.status === 'rejected') { %>
+                            <div class="meeting-info" style="background: #f8d7da;">
+                                <h4>❌ Application Status</h4>
+                                <p>Unfortunately, your application was not selected for this position.</p>
+                            </div>
+                        <% } %>
+                        
+                        <a href="/application-details/<%= application.id %>" class="btn btn-primary">View Details</a>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

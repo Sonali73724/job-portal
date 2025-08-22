@@ -1,0 +1,228 @@
+<%- include('header.ejs') %>
+
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Back Button -->
+            <div class="mb-3">
+                <a href="/hire-talent" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Talent Search
+                </a>
+            </div>
+
+            <!-- Profile Header Card -->
+            <div class="card profile-header-card mb-4">
+                <div class="card-body text-center">
+                    <div class="profile-photo-container">
+                        <img src="<%= talent.profile_photo || '/image/default-avatar.png' %>" alt="Profile Photo" class="profile-photo-large">
+                    </div>
+                    <h3 class="mt-3"><%= talent.username %></h3>
+                    <p class="text-light"><%= talent.email %></p>
+                    <span class="user-type-badge jobseeker">Job Seeker</span>
+                    <% if (talent.current_position) { %>
+                        <p class="mt-2 mb-0"><strong><%= talent.current_position %></strong></p>
+                    <% } %>
+                    <% if (talent.experience) { %>
+                        <p class="mb-0"><%= talent.experience %> years of experience</p>
+                    <% } %>
+                    
+                    <% if (user && user.userType === 'recruiter') { %>
+                        <div class="mt-3">
+                            <button class="btn btn-primary me-2" onclick="contactTalent('<%= talent.id %>', '<%= talent.email %>')">
+                                <i class="bi bi-envelope"></i> Contact
+                            </button>
+                            <button class="btn btn-success" onclick="sendJobOffer('<%= talent.id %>')">
+                                <i class="bi bi-briefcase"></i> Send Job Offer
+                            </button>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Personal Information -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5><i class="fas fa-user me-2"></i>Personal Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Age:</strong></label>
+                                <p><%= talent.age || 'Not specified' %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Country:</strong></label>
+                                <p><%= talent.country || 'Not specified' %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Phone:</strong></label>
+                                <p><%= talent.phone || 'Not specified' %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Bio:</strong></label>
+                                <p><%= talent.bio || 'No bio available' %></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills & Experience -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cogs me-2"></i>Skills & Experience</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Experience:</strong></label>
+                                <p><%= talent.experience || 0 %> years</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Current Position:</strong></label>
+                                <p><%= talent.current_position || 'Not specified' %></p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Skills:</strong></label>
+                                <div class="skills-container">
+                                    <% if (talent.skills && talent.skills.length > 0) { %>
+                                        <% talent.skills.forEach(skill => { %>
+                                            <span class="skill-badge-large"><%= skill %></span>
+                                        <% }) %>
+                                    <% } else { %>
+                                        <p class="text-muted">No skills specified</p>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-file-alt me-2"></i>Documents</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="document-section">
+                                <h6>Resume</h6>
+                                <% if (talent.resume_path) { %>
+                                    <div class="document-item">
+                                        <i class="fas fa-file-pdf text-danger"></i>
+                                        <a href="<%= talent.resume_path %>" target="_blank" class="ms-2">View Resume</a>
+                                    </div>
+                                <% } else { %>
+                                    <p class="text-muted">No resume available</p>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="document-section">
+                                <h6>Cover Letter</h6>
+                                <% if (talent.cover_letter_path) { %>
+                                    <div class="document-item">
+                                        <i class="fas fa-file-pdf text-danger"></i>
+                                        <a href="<%= talent.cover_letter_path %>" target="_blank" class="ms-2">View Cover Letter</a>
+                                    </div>
+                                <% } else { %>
+                                    <p class="text-muted">No cover letter available</p>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-photo-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.skill-badge-large {
+    display: inline-block;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    padding: 8px 16px;
+    margin: 4px;
+}
+
+    
+    .profile-header-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    
+    .user-type-badge.jobseeker {
+        background: #28a745;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .document-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+    
+    .document-item a {
+        text-decoration: none;
+        color: #007bff;
+        font-weight: 500;
+    }
+    
+    .document-item a:hover {
+        text-decoration: underline;
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+    }
+    
+    .card-header {
+        background: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+        font-weight: 600;
+    }
+    </style>
+    
+    <script>
+    function contactTalent(talentId, email) {
+        if (confirm(`Do you want to contact this talent via email: ${email}?`)) {
+            window.location.href = `mailto:${email}?subject=Job Opportunity&body=Hello, I found your profile on our platform and would like to discuss a potential opportunity with you.`;
+        }
+    }
+    
+    function sendJobOffer(talentId) {
+        // You can implement a job offer modal or redirect to a job offer form
+        alert('Job offer functionality will be implemented soon!');
+        // Future implementation:
+        // window.location.href = `/send-job-offer/${talentId}`;
+    }
+    </script>
+    
+    <%- include('footer.ejs') %>}

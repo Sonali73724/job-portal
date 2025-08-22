@@ -1,0 +1,75 @@
+<%- include ('sidebar.ejs') %>
+
+    <div class="main-content ">
+        <h1 class="txt-center">Post a New Job</h1>
+        <div class="job-form-container">
+            <form id="postJobForm" class="job-form" method="post" accept="/recruiter/save-job">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" name="jobTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobRole">Role</label>
+                    <input type="text" id="jobRole" name="jobRole" required>
+                </div>
+                <div class="form-group">
+                        <label for="jobSkills">Required Skills</label>
+                        <select id="jobSkills" name="jobSkills[]" multiple="multiple" required>
+                            <option value="HTML">HTML</option>
+                            <option value="CSS">CSS</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="C++">C++</option>
+                            <option value="Ruby">Ruby</option>
+                            <option value="PHP">PHP</option>
+                            <!-- Add more common skills as options -->
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Job Description</label>
+                    <textarea id="jobDescription" name="jobDescription" rows="5" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="jobVacancy">Number of Vacancies</label>
+                        <input type="number" id="jobVacancy" name="jobVacancy" min="1" required>
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="jobSalary">Salary Range</label>
+                        <input type="text" id="jobSalary" name="jobSalary" placeholder="e.g., $50,000 - $70,000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobLocation">Job Location</label>
+                    <input type="text" id="jobLocation" name="jobLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicationDeadline">Application Deadline</label>
+                    <input type="date" id="applicationDeadline" name="applicationDeadline" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="submit-btn">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    
+    <script>
+        $(document).ready(function() {
+            $('#jobSkills').select2({
+                tags: true,
+                tokenSeparators: [',', ' '],
+                placeholder: "Select or type skills",
+                allowClear: true
+            });
+    
+          
+        });
+    </script>
+</body>
+</html>
